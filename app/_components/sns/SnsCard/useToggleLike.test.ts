@@ -120,7 +120,8 @@ describe('useToggleLike', () => {
       queryKey: FEED_QUERY_KEY,
       queryFn: ({ pageParam }: { pageParam: string | null }) =>
         getPostsPage({ cursor: pageParam, limit: 6 }),
-      initialPageParam: null
+      initialPageParam: null,
+      getNextPageParam: (lastPage) => lastPage.nextCursor
     });
     // A post was just created: the optimistic card is in the cache, the server has
     // the real one, and the create mutation's invalidate refetch is in flight.
@@ -152,7 +153,8 @@ describe('useToggleLike', () => {
       queryKey: FEED_QUERY_KEY,
       queryFn: ({ pageParam }: { pageParam: string | null }) =>
         getPostsPage({ cursor: pageParam, limit: 6 }),
-      initialPageParam: null
+      initialPageParam: null,
+      getNextPageParam: (lastPage) => lastPage.nextCursor
     });
     // Hold p2's request; returning nothing falls through to the default handler.
     let releaseP2 = () => {};
